@@ -2,6 +2,7 @@ import http from 'node:http'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import mime from 'mime-types'
+import {getGoldPrice} from './handlers/getGoldPrice.js'
 
 const __dirname = import.meta.dirname
 
@@ -9,7 +10,7 @@ const server = http.createServer(async (req, res) => {
     console.log('Alguien entro:', req.url)
 
     if (req.url === '/gold-price') {
-        // acá va la lógica del precio — la escribís vos
+        getGoldPrice(res)
     } else {
         try {
             const filePath = path.join(__dirname, 'public', req.url === '/' ? 'index.html' : req.url)
