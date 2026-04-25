@@ -35,8 +35,20 @@ body {
     border: 1px solid var(--gold-dark);
 }
 
-h1 {
+h1, h2{
     color: var(--gold);
+}
+
+h2 {
+    font-size: 4rem;
+}
+
+.not-found {
+    font-size: 1.2rem;
+}
+
+a {
+    color: var(--text);
 }
 
 .input-wrapper {
@@ -86,7 +98,7 @@ input {
     border-radius: 8px;
 }
 
-.disclaimer {
+.disclaimer , .not-found{
     color: var(--text-muted);
 }
 
