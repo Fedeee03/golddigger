@@ -1,0 +1,17 @@
+{
+  "name": "golddigger",
+  "version": "1.0.0",
+  "description": "Solo project from Scrimba's Full Stack Path — Node.js server that serves static files, fetches live gold prices, and logs user purchases to a file.",
+  "license": "ISC",
+  "author": "Federico Vega",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "mime-types": "^3.0.2"
+  }
+}
