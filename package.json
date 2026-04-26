@@ -12,6 +12,7 @@
     "dev": "node --watch server.js"
   },
   "dependencies": {
-    "mime-types": "^3.0.2"
+    "mime-types": "^3.0.2",
+    "pdfkit": "^0.18.0"
   }
 }

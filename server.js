@@ -3,15 +3,18 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import mime from 'mime-types'
 import {getGoldPrice} from './handlers/getGoldPrice.js'
+import {purchase} from './handlers/purchase.js'
 
 const __dirname = import.meta.dirname
 
 const server = http.createServer(async (req, res) => {
-    console.log('Alguien entro:', req.url)
 
     if (req.url === '/gold-price') {
-        getGoldPrice(res)
-    } else {
+       await getGoldPrice(res)
+    } 
+    else if (req.url === '/purchase' && req.method === 'POST') {
+        purchase(req, res)
+    }else {
         try {
             const filePath = path.join(__dirname, 'public', req.url === '/' ? 'index.html' : req.url)
             const contentType = mime.lookup(filePath) || 'text/plain'
